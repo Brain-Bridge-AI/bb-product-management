@@ -61,8 +61,18 @@ Restate the LoFA to the user in one sentence. If fuzzy, refuse and route to `run
 Before any drafting, verify the interviewee's identity:
 
 - Look up their Airtable contact record (use `looking-up-contacts`).
+- Check the Brain Bridge wiki with the ids from that record, so the brief starts from what we already know: `python3 ~/.openclaw/.claude/skills/maintaining-wiki/scripts/wiki_lookup.py --contact rec… --org rec… --limit-decisions 5 --json` (or `--name "<person or company>"` when there is no record yet). Read the person, org, engagement and decision pages: what they told us before, what was agreed or ruled out, and what we call our own products.
 - Search for prior meeting transcripts with them (use `searching-meeting-transcripts`).
 - Check related deal notes (use `looking-up-deals`).
+
+Wiki rules for this step:
+
+- Pages cite their source transcripts (the `sources:` Drive ids in each page's frontmatter). When a wiki claim shapes the opener or a question, open the cited transcript, use the customer's own words, and note the wiki page path in the brief.
+- Matches whose `matched_by` ends in "(partial)" or "(alias)" are leads to confirm, not facts. No snapshot or no match: the helper exits 0 with empty `pages`. No helper installed: the command fails with "can't open file". Either way, carry on with the other sources; the rest of this step still applies.
+- The script is spoken to the interviewee. Pages with `outbound_ok: false` (restricted) may inform the internal brief, but are skipped entirely in the script: not quoted, paraphrased or summarized. Never name another client in the call.
+- Product pages tell you what we call things. That stays in the brief: a product name in the script is solution talk.
+- In the brief, list every wiki-sourced claim the script relies on, with its wiki page path and the transcripts it cites (or note when it cites none), so the person who requested the interview (the task's Requested By, or whoever asked in the session) reviews them in the Step 4 edit pass, before the call. No separate review by Sven.
+- The wiki is read only. This skill never writes wiki pages.
 
 Verify role, company, posture toward the project, and sensitivities. This step is non-optional — in the session that produced this skill, the user misremembered an interviewee as a "fractional CFO" when the person was actually a fractional sales leader, which would have produced a badly-targeted opener and wasted an interview.
 
@@ -89,6 +99,7 @@ LLM drafts reliably miss on these points. Edit each before you consider the scri
 - **Check question ordering.** If the interview is part of an active experiment with prior stimulus, the stimulus debrief goes FIRST, not buried at the end — the customer has fresh reactions, lead with them. If cold, order broad-to-specific. See `references/interview-structure.md`.
 - **Verify every question** against `references/question-design-checklist.md`. Open-ended only. Past behavior only. No yes/no. No hypotheticals. No asking the customer to predict their future behavior.
 - **Add "how do you solve this today?"** as a standard probe whenever a pain surfaces. This uncovers existing alternatives and switching costs, and often reveals that what sounds like a painful problem has an acceptable workaround — which changes the LoFA verdict.
+- **Check the wiki-sourced claims** listed in the brief (Step 2). Each one the script leans on should trace to a transcript, and nothing from a restricted page or a product page should appear in the script.
 - **Qualifying questions upfront, if needed.** If the interviewee's fit to the target customer segment isn't already confirmed from prior interactions, add 2-3 demographic/role/authority questions at the top. If fit is confirmed (returning contact, known prospect), skip.
 
 ### Step 5 — Write the opener (vision statement)
@@ -189,6 +200,7 @@ The interview's job is to inform the experiment's interpretation, not to substit
 - **`populating-lean-canvas`** — uses broader discovery interviews early in canvas construction. Different job: mapping the territory vs. testing a specific assumption.
 - **`searching-meeting-transcripts`** — pulls prior transcripts for the fact-check step, and post-interview analysis.
 - **`looking-up-contacts` / `looking-up-deals` / `looking-up-organizations`** — fact-check inputs.
+- **`maintaining-wiki`**: owns `wiki_lookup.py`, the read-only wiki check in the fact-check step.
 - **`preparing-for-meetings`** — generic meeting prep; do not use for problem interviews.
 
 ## References

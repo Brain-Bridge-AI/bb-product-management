@@ -99,6 +99,30 @@ Ask the user which artifact you're pulling insights from. Accept:
 
 Read the source. Identify which organization (BB or AITB) and which segment. If segment is ambiguous, ask the user.
 
+### Step 1b: Check the wiki for what we already know
+
+Before drafting, look up the people, organizations and products the source names in the Brain Bridge wiki, so candidates build on what is already known instead of rediscovering it:
+
+```bash
+L=~/.openclaw/.claude/skills/maintaining-wiki/scripts/wiki_lookup.py
+python3 $L --name "<interviewee or company>" --json         # or --contact rec… / --org rec… when you have the Airtable ids
+python3 $L --product "<product>" --term "<tool or term>" --json   # products, tools and glossary terms the source mentions
+```
+
+Read the person, org, engagement and decision pages it returns, then use them in Step 2:
+
+- **New or repeat.** Note when a candidate repeats something a page already records. Still write it if the source is new (one insight = one source), and mention the page in the body as corroboration.
+- **Contradictions.** When the source disagrees with a recorded decision or with what the customer said before, say so in `Contradicts:` and the Implications section.
+- **Naming.** Use the wiki's product and tool names so insights tag and search consistently.
+
+Rules:
+
+- A wiki page is never the source of an insight. Pages cite their source transcripts (the `sources:` Drive ids in each page's frontmatter). When a wiki claim matters, open the transcript, quote it, and cite the wiki page path next to the quote. `Source Ref` stays the debrief, transcript or report you are capturing from.
+- Matches whose `matched_by` ends in "(partial)" or "(alias)" are leads to confirm, not facts.
+- Pages with `outbound_ok: false` (restricted) may inform how you read the source, but are skipped entirely in insight Docs: not quoted, paraphrased or summarized. Insight Docs are shared repositories, and the AITB one sits on the AITB shared drive, outside Brain Bridge. In an AITB insight Doc, name no Brain Bridge client and no wiki page path that carries a client name; describe corroboration generically (for example, "matches what another manufacturing customer said").
+- The wiki is read only. This skill never writes wiki pages.
+- No snapshot or no match: the helper exits 0 with empty `pages`. No helper installed (outside Brain Bridge): the command fails with "can't open file". Either way, carry on without it.
+
 ### Step 2 — Draft candidate insights
 
 Scan the source for:
@@ -170,6 +194,7 @@ When the user asks for a summary (or another skill is reading for prep), return:
 - Top 5-10 insights by confidence, with headline + one-line paragraph.
 - Any contradictions between insights — call these out explicitly.
 - Last-updated date.
+- For a BB segment, what the wiki adds that the insight Docs do not: org, engagement and decision pages for customers in the segment (look them up as in Step 1b), each labelled with its wiki page path. Restricted pages stay out of the summary.
 
 Keep the summary tight. Tens of insights should collapse to a ~300-word brief.
 

@@ -95,6 +95,24 @@ Based on size + shape + reachability, the skill's recommendation:
 
 Pull Customer + Problem + Solution from the canvas verbatim. Write your own one-sentence restatement of the bet. If you can't restate it in one sentence without hand-waving, the canvas itself is fuzzy — surface that back to the user before researching.
 
+### Step 1b: Check what Brain Bridge already knows about the segment
+
+Before going to public sources, check the Brain Bridge wiki for customers, prospects and lessons in this segment. Past conversations often already answer part of the reachability question and name warm interview candidates.
+
+```bash
+L=~/.openclaw/.claude/skills/maintaining-wiki/scripts/wiki_lookup.py
+python3 $L --name "<org named on the canvas>" --json            # the anchor customer, or any org the canvas names
+python3 $L --term "<industry term or tool the segment uses>" --json
+python3 $L --snapshot-only --json                               # the snapshot path, to grep wiki/orgs, wiki/engagements and wiki/lessons for the industry or pain
+```
+
+- Use what you find to sharpen the hypothesis (what these customers actually said about the problem) and to seed Step 5.
+- Wiki facts are internal evidence, not public data. Never use them as a size source. Label each one in the report with its wiki page path. Pages cite their source transcripts (the `sources:` Drive ids in each page's frontmatter); when a claim matters, quote the transcript.
+- Matches whose `matched_by` ends in "(partial)" or "(alias)" are leads to confirm, not facts.
+- If the report will be shared with a client or anyone outside Brain Bridge: skip restricted pages entirely (in helper output, `outbound_ok: false`; for a page you found by grep, any page whose frontmatter `sensitivity:` is missing or is not `public` or `internal`), not quoted, paraphrased or summarized; anonymize every client; and list each wiki-sourced claim with its wiki page path and the transcripts it cites (or note when it cites none), so the person who requested the research (the task's Requested By, or whoever asked in the session) reviews them before it is shared. No separate review by Sven.
+- The wiki is read only. This skill never writes wiki pages.
+- No snapshot or no match: the helper exits 0 with empty `pages`. No helper installed (outside Brain Bridge): the command fails with "can't open file". Either way, carry on with public sources.
+
 ### Step 2 — Find the size
 
 Use `references/data-sources-for-segment-research.md` for the specific public sources and what each produces. Don't invent numbers. Every claim in the Size section should cite a source (NAICS code, IBISWorld report, LinkedIn Sales Nav filter result, industry association roster, etc.).
@@ -122,6 +140,8 @@ Observable behaviors are the segment's identifiers. They also become the recruit
 ### Step 5 — Build a candidate interview list
 
 Produce 5-10 named companies or people who demonstrably fit the segment definition. Use LinkedIn, industry association rosters, G2 reviews, 10-Ks, podcast guest lists. These are the first interview targets for `running-problem-interviews`.
+
+Check each named target against the wiki (`--name "<company or person>"`, as in Step 1b). Note any existing relationship, engagement or recorded decision next to the name, so a warm contact is not listed as cold.
 
 ### Step 6 — List what you still don't know
 
