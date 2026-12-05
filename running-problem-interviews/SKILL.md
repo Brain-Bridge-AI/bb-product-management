@@ -68,7 +68,7 @@ Before any drafting, verify the interviewee's identity:
 Wiki rules for this step:
 
 - Pages cite their source transcripts (the `sources:` Drive ids in each page's frontmatter). When a wiki claim shapes the opener or a question, open the cited transcript, use the customer's own words, and note the wiki page path in the brief.
-- Matches whose `matched_by` ends in "(partial)" or "(alias)" are leads to confirm, not facts. No snapshot or no match: the helper exits 0 with empty `pages`; carry on with the other sources.
+- Matches whose `matched_by` ends in "(partial)" or "(alias)" are leads to confirm, not facts. No snapshot or no match: the helper exits 0 with empty `pages`. No helper installed: the command fails with "can't open file". Either way, carry on with the other sources; the rest of this step still applies.
 - The script is spoken to the interviewee. Pages with `outbound_ok: false` (restricted) may inform the internal brief, but are skipped entirely in the script: not quoted, paraphrased or summarized. Never name another client in the call.
 - Product pages tell you what we call things. That stays in the brief: a product name in the script is solution talk.
 - In the brief, list every wiki-sourced claim the script relies on, with its wiki page path and the transcripts it cites (or note when it cites none), so the person who requested the interview (the task's Requested By, or whoever asked in the session) reviews them in the Step 4 edit pass, before the call. No separate review by Sven.

@@ -109,9 +109,9 @@ python3 $L --snapshot-only --json                               # the snapshot p
 - Use what you find to sharpen the hypothesis (what these customers actually said about the problem) and to seed Step 5.
 - Wiki facts are internal evidence, not public data. Never use them as a size source. Label each one in the report with its wiki page path. Pages cite their source transcripts (the `sources:` Drive ids in each page's frontmatter); when a claim matters, quote the transcript.
 - Matches whose `matched_by` ends in "(partial)" or "(alias)" are leads to confirm, not facts.
-- If the report will be shared with a client or anyone outside Brain Bridge: skip pages with `outbound_ok: false` (restricted) entirely, not quoted, paraphrased or summarized; anonymize every client; and list each wiki-sourced claim with its wiki page path and the transcripts it cites (or note when it cites none), so the person who requested the research (the task's Requested By, or whoever asked in the session) reviews them before it is shared. No separate review by Sven.
+- If the report will be shared with a client or anyone outside Brain Bridge: skip restricted pages entirely (in helper output, `outbound_ok: false`; for a page you found by grep, any page whose frontmatter `sensitivity:` is missing or is not `public` or `internal`), not quoted, paraphrased or summarized; anonymize every client; and list each wiki-sourced claim with its wiki page path and the transcripts it cites (or note when it cites none), so the person who requested the research (the task's Requested By, or whoever asked in the session) reviews them before it is shared. No separate review by Sven.
 - The wiki is read only. This skill never writes wiki pages.
-- No snapshot, no match, or no helper installed (outside Brain Bridge): the helper exits 0 with empty `pages`. Carry on with public sources.
+- No snapshot or no match: the helper exits 0 with empty `pages`. No helper installed (outside Brain Bridge): the command fails with "can't open file". Either way, carry on with public sources.
 
 ### Step 2 — Find the size
 

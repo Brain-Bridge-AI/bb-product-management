@@ -56,7 +56,7 @@ python3 $L --term "<competitor or tool the customer uses>" --json
 - A wiki page is not a customer conversation. It never satisfies the hard halt on its own.
 - If the canvas will be shared with a client or a workshop group outside Brain Bridge: skip pages with `outbound_ok: false` (restricted) entirely, not quoted, paraphrased or summarized; anonymize any other client; and list every wiki-sourced item at the end of the canvas with its wiki page path and the transcripts it cites (or note when it cites none), so the person who requested the canvas (the task's Requested By, or whoever asked in the session) reviews them before it is shared. No separate review by Sven.
 - The wiki is read only. This skill never writes wiki pages.
-- No snapshot, no match, or no helper installed (outside Brain Bridge): the helper exits 0 with empty `pages`. Carry on with the user's own knowledge.
+- No snapshot or no match: the helper exits 0 with empty `pages`. No helper installed (outside Brain Bridge): the command fails with "can't open file". Either way, carry on with the user's own knowledge.
 
 ## Shoe-stepping prep (explicit, before any box)
 

@@ -119,9 +119,9 @@ Rules:
 
 - A wiki page is never the source of an insight. Pages cite their source transcripts (the `sources:` Drive ids in each page's frontmatter). When a wiki claim matters, open the transcript, quote it, and cite the wiki page path next to the quote. `Source Ref` stays the debrief, transcript or report you are capturing from.
 - Matches whose `matched_by` ends in "(partial)" or "(alias)" are leads to confirm, not facts.
-- Pages with `outbound_ok: false` (restricted) may inform how you read the source, but are skipped entirely in insight Docs: not quoted, paraphrased or summarized. Insight Docs are shared repositories, and the AITB one sits on the AITB shared drive, outside Brain Bridge.
+- Pages with `outbound_ok: false` (restricted) may inform how you read the source, but are skipped entirely in insight Docs: not quoted, paraphrased or summarized. Insight Docs are shared repositories, and the AITB one sits on the AITB shared drive, outside Brain Bridge. In an AITB insight Doc, name no Brain Bridge client and no wiki page path that carries a client name; describe corroboration generically (for example, "matches what another manufacturing customer said").
 - The wiki is read only. This skill never writes wiki pages.
-- No snapshot, no match, or no helper installed (outside Brain Bridge): the helper exits 0 with empty `pages`. Carry on without it.
+- No snapshot or no match: the helper exits 0 with empty `pages`. No helper installed (outside Brain Bridge): the command fails with "can't open file". Either way, carry on without it.
 
 ### Step 2 — Draft candidate insights
 
