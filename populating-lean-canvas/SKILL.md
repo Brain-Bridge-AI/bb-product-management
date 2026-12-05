@@ -40,6 +40,24 @@ If the user drifts into post-fill activities mid-session (validation plans, expe
 
 If the user only gives you the product name, start asking for the others one at a time. Don't batch the questions.
 
+### Check the wiki before asking inputs 3 to 5
+
+Once you have the product and the anchor customer, see what the Brain Bridge wiki already knows, so the user confirms facts instead of recalling them from scratch:
+
+```bash
+L=~/.openclaw/.claude/skills/maintaining-wiki/scripts/wiki_lookup.py
+python3 $L --name "<anchor person or org>" --product "<product>" --json   # or --contact rec… / --org rec… when you have the Airtable ids
+python3 $L --term "<competitor or tool the customer uses>" --json
+```
+
+- Person, org, engagement and decision pages seed input 3: what the customer said, and what was agreed or ruled out. Product pages give the name we actually use for input 1. Tool and glossary pages help with input 4.
+- Read each item back to the user and ask whether it still holds. Don't paste pages into boxes.
+- **Provenance.** A wiki summary is `[assumed]` until you have the customer's words. Pages cite their source transcripts (the `sources:` Drive ids in each page's frontmatter). Open the transcript; if the customer said it, tag `[heard]` with the verbatim quote and the wiki page path. Matches whose `matched_by` ends in "(partial)" or "(alias)" are leads to confirm, not facts.
+- A wiki page is not a customer conversation. It never satisfies the hard halt on its own.
+- If the canvas will be shared with a client or a workshop group outside Brain Bridge: skip pages with `outbound_ok: false` (restricted) entirely, not quoted, paraphrased or summarized; anonymize any other client; and list every wiki-sourced item at the end of the canvas with its wiki page path and the transcripts it cites (or note when it cites none), so the person who requested the canvas (the task's Requested By, or whoever asked in the session) reviews them before it is shared. No separate review by Sven.
+- The wiki is read only. This skill never writes wiki pages.
+- No snapshot, no match, or no helper installed (outside Brain Bridge): the helper exits 0 with empty `pages`. Carry on with the user's own knowledge.
+
 ## Shoe-stepping prep (explicit, before any box)
 
 Before touching boxes, prompt the user to actively step into the customer's perspective. This isn't metaphorical — it's the active, sustained mode that makes the canvas a real customer-world document instead of a strategy fiction.
